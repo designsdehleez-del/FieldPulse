@@ -134,6 +134,7 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
             staff_name = body.get("staff_name", "Field Team Member")
 
             api_key = os.environ.get("GEMINI_API_KEY")
+            fallback_reason = "GEMINI_API_KEY not set" if not api_key else ""
             if api_key and text:
                 try:
                     from google import genai
@@ -159,10 +160,12 @@ Raw Field Update:
                     self._send_json(200, {"html": html})
                     return
                 except Exception as e:
+                    fallback_reason = str(e)
                     print(f"[Converter Gemini Fallback] {e}")
 
             html = (
                 f"<h1>{report_type} Field Report: {staff_name}</h1>"
+                f"<p style='color:#dc2626;font-size:12px;'>AI Fallback Reason: {fallback_reason}</p>"
                 f"<p><strong>Scope:</strong> {report_type} Update</p>"
                 f"<h2>1. Programme Objective</h2>"
                 f"<p>Strengthen foundational literacy, English language proficiency, and student support across government schools and hostels.</p>"
