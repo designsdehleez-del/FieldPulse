@@ -9,4 +9,6 @@ sys.path.insert(0, str(BASE_DIR / "scripts"))
 
 from server import FieldPulseHandler
 
-handler = FieldPulseHandler
+
+class handler(FieldPulseHandler):
+    pass
