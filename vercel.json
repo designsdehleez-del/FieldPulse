@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/dashboard", "destination": "/api/index?route=/dashboard" },
+    { "source": "/converter", "destination": "/api/index?route=/converter" },
     { "source": "/api/(.*)", "destination": "/api/index?route=/api/$1" },
     { "source": "/", "destination": "/api/index?route=/" }
   ]

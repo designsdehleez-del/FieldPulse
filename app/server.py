@@ -55,6 +55,15 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
             self.wfile.write(html)
             return
 
+        if route == "/converter":
+            html = (APP_DIR / "converter.html").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(html)))
+            self.end_headers()
+            self.wfile.write(html)
+            return
+
         if route == "/api/data":
             hierarchy, updates = load_data()
             self._send_json(200, {"hierarchy": hierarchy, "updates": updates})
@@ -108,6 +117,25 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
             with_dummy = qs.get("dummy", ["false"])[0].lower() == "true"
             reset_data(with_dummy=with_dummy)
             self._send_json(200, {"status": "ok", "with_dummy": with_dummy})
+            return
+
+        if route == "/api/convert":
+            length = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
+            text = body.get("text", "").strip()
+            report_type = body.get("report_type", "Daily")
+            staff_name = body.get("staff_name", "Field Team Member")
+            html = (
+                f"<h1>{report_type} Field Report: {staff_name}</h1>"
+                f"<p><strong>Scope:</strong> {report_type} Update</p>"
+                f"<h2>1. Programme Objective</h2>"
+                f"<p>Strengthen foundational literacy, English language proficiency, and student support across government schools and hostels.</p>"
+                f"<h2>2. What Was Done</h2>"
+                f"<ul><li>{text}</li></ul>"
+                f"<h2>3. Key Outcomes &amp; Next Steps</h2>"
+                f"<ul><li>Follow up on any resource or training needs noted above.</li></ul>"
+            )
+            self._send_json(200, {"html": html})
             return
 
         if route == "/api/upload":

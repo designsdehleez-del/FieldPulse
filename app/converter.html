@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FieldPulse - Instant Report Converter</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --primary: #2563eb; --primary-hover: #1d4ed8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    nav {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 18px; font-weight: 700; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 16px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-links a.active { color: var(--primary); font-weight: 600; }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+    textarea {
+      width: 100%; min-height: 220px; padding: 12px; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 14px; line-height: 1.5; resize: vertical;
+    }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    select, input, button {
+      padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); font-size: 13px; background: #fff;
+    }
+    button { cursor: pointer; font-weight: 500; }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: var(--primary-hover); }
+    .report-doc {
+      background: #fff; color: #1e293b; padding: 20px; border-radius: 8px;
+      border: 1px solid var(--border); font-size: 14px; line-height: 1.6; min-height: 320px;
+    }
+    .report-doc h1 { font-size: 19px; margin: 0 0 6px; color: #0f172a; }
+    .report-doc h2 { font-size: 15px; margin: 14px 0 6px; color: #1e40af; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    .report-doc ul { margin: 4px 0 8px 18px; padding: 0; }
+    @media print {
+      body * { visibility: hidden; }
+      #outputDoc, #outputDoc * { visibility: visible; }
+      #outputDoc { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="/">FieldPulse</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/converter" class="active">Instant Converter</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="card">
+      <h2 style="margin-top:0">Paste Field Update</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:0">
+        Paste any WhatsApp/Telegram field note below and convert it into a structured Daily or Weekly report.
+      </p>
+      <textarea id="rawInput" placeholder="Example: Visited Govt School 005 today, conducted English Language Workshop with English Language Teacher (Grade 8-12) for 42 students. Need more workbooks."></textarea>
+      <div class="controls">
+        <select id="reportType">
+          <option value="Daily">Daily Report</option>
+          <option value="Weekly">Weekly Report</option>
+        </select>
+        <input type="text" id="staffName" placeholder="Your Name (optional)" />
+        <button class="primary" onclick="convertText()">Convert to Report</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0">Formatted Report</h2>
+        <div style="display:flex;gap:8px;">
+          <button onclick="window.print()">Download PDF</button>
+          <button onclick="openDocs()">Open in Google Docs</button>
+        </div>
+      </div>
+      <div class="report-doc" id="outputDoc">Your formatted report will appear here...</div>
+    </div>
+  </main>
+
+  <script>
+    async function convertText() {
+      const text = document.getElementById("rawInput").value.trim();
+      if (!text) return;
+      const report_type = document.getElementById("reportType").value;
+      const staff_name = document.getElementById("staffName").value.trim() || "Field Team Member";
+      document.getElementById("outputDoc").textContent = "Converting...";
+
+      const res = await fetch("/api/convert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, report_type, staff_name })
+      });
+      const data = await res.json();
+      document.getElementById("outputDoc").innerHTML = data.html;
+    }
+
+    async function openDocs() {
+      const el = document.getElementById("outputDoc");
+      const blob = new Blob([el.innerHTML], { type: "text/html" });
+      await navigator.clipboard.write([new ClipboardItem({ "text/html": blob })]);
+      window.open("https://docs.new", "_blank");
+    }
+  </script>
+</body>
+</html>

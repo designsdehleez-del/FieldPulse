@@ -38,7 +38,10 @@
 <body>
   <nav>
     <div class="logo">FieldPulse</div>
-    <a class="btn" href="/dashboard">See Reports & Dashboard →</a>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <a class="btn" style="background:#fff;color:var(--primary);border:1px solid var(--border);" href="/converter">Instant Converter</a>
+      <a class="btn" href="/dashboard">See Reports & Dashboard →</a>
+    </div>
   </nav>
 
   <section class="hero">
@@ -48,21 +51,24 @@
       Collect text & photo updates via Telegram, store photos in Google Drive, and generate
       hallucination-free 1-page programme updates and weekly reports.
     </p>
-    <a class="btn" href="/dashboard">See Reports & Dashboard →</a>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a class="btn" href="/dashboard">See Reports & Dashboard →</a>
+      <a class="btn" style="background:#0f172a;" href="/converter">Paste & Convert a Message</a>
+    </div>
   </section>
 
   <section class="features">
     <div class="card">
-      <h3>1. Telegram-First Capture</h3>
-      <p>Field staff send simple text updates and photos—no new app to learn. Photos automatically route to each member's Google Drive folder.</p>
+      <h3>Step 1: Send Update</h3>
+      <p>Field staff message the Telegram bot with a short text update and optional photo—or paste notes directly into the Instant Converter.</p>
     </div>
     <div class="card">
-      <h3>2. Missed Report Tracking</h3>
-      <p>Instantly see who submitted their daily update and who missed it, grouped by Division and Project Office, so coordinators can follow up.</p>
+      <h3>Step 2: Auto-Organize & Track</h3>
+      <p>AI extracts School, Stakeholder Role, and Beneficiaries. Photos save to each member's Google Drive folder, and missed reports are flagged.</p>
     </div>
     <div class="card">
-      <h3>3. Hallucination-Free AI</h3>
-      <p>A 2-stage pipeline: deterministic code computes exact school coverage and beneficiary counts; AI only drafts the narrative from verified data.</p>
+      <h3>Step 3: Export Verified Reports</h3>
+      <p>Generate 1-Page Programme Updates or Weekly Reports with exact verified counts, and export to PDF or Google Docs in one click.</p>
     </div>
   </section>
 </body>
