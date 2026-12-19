@@ -30,7 +30,7 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
-        if parsed.path == "/":
+        if parsed.path in ("/", "/api/index"):
             html = (APP_DIR / "landing.html").read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
