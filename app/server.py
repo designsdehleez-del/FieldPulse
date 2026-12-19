@@ -62,6 +62,15 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
             self.wfile.write(html)
             return
 
+        if route == "/logo.jpg":
+            img = (APP_DIR / "logo.jpg").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Content-Length", str(len(img)))
+            self.end_headers()
+            self.wfile.write(img)
+            return
+
         if route == "/converter":
             html = (APP_DIR / "converter.html").read_bytes()
             self.send_response(200)
