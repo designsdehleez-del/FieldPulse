@@ -6,14 +6,22 @@
   <title>FieldPulse - Instant Report Converter</title>
   <style>
     :root {
-      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
-      --border: #e2e8f0; --primary: #2563eb; --primary-hover: #1d4ed8;
+      --bg: #f1f5f9; --card: rgba(255, 255, 255, 0.72); --text: #0f172a; --muted: #475569;
+      --border: rgba(255, 255, 255, 0.85); --primary: #2563eb; --primary-hover: #1d4ed8;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0; color: var(--text); min-height: 100vh;
+      background:
+        radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.16) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.16) 0px, transparent 50%),
+        #f1f5f9;
+    }
     nav {
-      background: var(--card); border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
       padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 20;
     }
     .logo { font-size: 18px; font-weight: 700; color: var(--primary); text-decoration: none; }
     .nav-links { display: flex; gap: 16px; align-items: center; }
@@ -21,7 +29,11 @@
     .nav-links a.active { color: var(--primary); font-weight: 600; }
     main { max-width: 1120px; margin: 24px auto; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+    .card {
+      background: var(--card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
     textarea {
       width: 100%; min-height: 220px; padding: 12px; border: 1px solid var(--border);
       border-radius: 6px; font-size: 14px; line-height: 1.5; resize: vertical;
