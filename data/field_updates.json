@@ -10106,5 +10106,43 @@
     "blockers": "",
     "photo_urls": "https://drive.google.com/file/d/153K7KgTk_WsBnIGR9W_vd8ZV5J8WbTUq/view?usp=drivesdk",
     "raw_message": "\"Visited Govt School 005 today, conducted English Language Workshop with English Language Teacher (Grade 8-12) for 42 stude"
+  },
+  {
+    "update_id": "03cdc25b-7bf0-4b82-9da5-ba5a1f33d6f8",
+    "timestamp": "2026-12-19T16:49:33.037293",
+    "visit_date": "2026-12-19",
+    "staff_id": "TG_100001",
+    "staff_name": "Field_Member_01",
+    "state": "State-1",
+    "division": "North Division",
+    "project_office": "PO-01 (North)",
+    "school_id": "LIVE",
+    "school_name": "school 006",
+    "stakeholder_role": "Teacher (Grade 8-12)",
+    "activity_type": "Other",
+    "beneficiaries_count": 80,
+    "highlights": "Worked with teachers of grades 8-12 and engaged 80 students.",
+    "blockers": "",
+    "photo_urls": "",
+    "raw_message": "today i visited school 006, worked with teachers of 8-12 and then 80 students were engaged."
+  },
+  {
+    "update_id": "bbc7e30b-4328-4cb4-bb33-b1fb45545c97",
+    "timestamp": "2026-12-19T16:50:06.833348",
+    "visit_date": "2026-12-19",
+    "staff_id": "TG_100001",
+    "staff_name": "Field_Member_01",
+    "state": "State-1",
+    "division": "North Division",
+    "project_office": "PO-01 (North)",
+    "school_id": "LIVE",
+    "school_name": "school 006",
+    "stakeholder_role": "Teacher (Grade 8-12)",
+    "activity_type": "Other",
+    "beneficiaries_count": 80,
+    "highlights": "Worked with teachers of grades 8-12 and engaged 80 students.",
+    "blockers": "",
+    "photo_urls": "https://drive.google.com/file/d/1WP5AEo5OWwYnbZtl1CmgSUYK9V404lCj/view?usp=drivesdk",
+    "raw_message": "today i visited school 006, worked with teachers of 8-12 and then 80 students were engaged."
   }
 ]
