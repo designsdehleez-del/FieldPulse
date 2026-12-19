@@ -4,6 +4,7 @@ Zero external dependencies — uses Python standard library.
 """
 
 import json
+import os
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -125,6 +126,35 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
             text = body.get("text", "").strip()
             report_type = body.get("report_type", "Daily")
             staff_name = body.get("staff_name", "Field Team Member")
+
+            api_key = os.environ.get("GEMINI_API_KEY")
+            if api_key and text:
+                try:
+                    from google import genai
+                    client = genai.Client(api_key=api_key)
+                    prompt = f"""
+You are an NGO programme reporting assistant. Convert the following raw field update (which may be in Marathi, Hindi, Hinglish, or English) into a clean, accurate, professional {report_type} Field Report in English.
+Do NOT invent any numbers or facts not present in the message. Preserve specific programme/activity names (e.g., TaRL, FLN, Catch Up Course, English Corner, Midline Assessment).
+
+Return ONLY clean HTML (no markdown, no ```html fences) using <h1>, <h2>, <p>, <ul>, <li>, <strong> tags with these exact sections:
+1. Header: {report_type} Field Report (include Date, Team Member, Project Office, School, Visit Time if mentioned)
+2. <h2>1. Programme Objective</h2>
+3. <h2>2. Stakeholders Met</h2>
+4. <h2>3. What Was Done (Activities & Discussions)</h2>
+5. <h2>4. Key Outcomes &amp; Participation</h2>
+6. <h2>5. Next Steps / Follow-up</h2>
+
+Team Member (if not in text): {staff_name}
+Raw Field Update:
+{text}
+"""
+                    resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
+                    html = resp.text.strip().removeprefix("```html").removesuffix("```").strip()
+                    self._send_json(200, {"html": html})
+                    return
+                except Exception as e:
+                    print(f"[Converter Gemini Fallback] {e}")
+
             html = (
                 f"<h1>{report_type} Field Report: {staff_name}</h1>"
                 f"<p><strong>Scope:</strong> {report_type} Update</p>"
