@@ -28,9 +28,16 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _get_route(self, parsed) -> str:
+        qs = parse_qs(parsed.query)
+        if "route" in qs and qs["route"][0]:
+            return qs["route"][0]
+        return parsed.path
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
-        if parsed.path in ("/", "/api/index"):
+        route = self._get_route(parsed)
+        if route in ("/", "/api/index"):
             html = (APP_DIR / "landing.html").read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -39,7 +46,7 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
             self.wfile.write(html)
             return
 
-        if parsed.path == "/dashboard":
+        if route == "/dashboard":
             html = (APP_DIR / "index.html").read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -48,12 +55,12 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
             self.wfile.write(html)
             return
 
-        if parsed.path == "/api/data":
+        if route == "/api/data":
             hierarchy, updates = load_data()
             self._send_json(200, {"hierarchy": hierarchy, "updates": updates})
             return
 
-        if parsed.path == "/api/submissions":
+        if route == "/api/submissions":
             qs = parse_qs(parsed.query)
             target_date = qs.get("date", [""])[0]
             hierarchy, updates = load_data()
@@ -73,7 +80,7 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
             })
             return
 
-        if parsed.path == "/api/report":
+        if route == "/api/report":
             qs = parse_qs(parsed.query)
             start = qs.get("start", [""])[0]
             end = qs.get("end", [""])[0]
@@ -95,14 +102,15 @@ class FieldPulseHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
-        if parsed.path == "/api/reset":
+        route = self._get_route(parsed)
+        if route == "/api/reset":
             qs = parse_qs(parsed.query)
             with_dummy = qs.get("dummy", ["false"])[0].lower() == "true"
             reset_data(with_dummy=with_dummy)
             self._send_json(200, {"status": "ok", "with_dummy": with_dummy})
             return
 
-        if parsed.path == "/api/upload":
+        if route == "/api/upload":
             length = int(self.headers.get("Content-Length", 0))
             raw = self.rfile.read(length)
             try:
